@@ -7,14 +7,28 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class ContactDAO(context: Context) {
+class ContactDAO(
+    context: Context,
+    databaseSource: DatabaseSource = DatabaseConfig.activeSource
+) {
 
-    private val databaseHelper: DatabaseOpenHelper = DatabaseOpenHelper(
-        context.applicationContext,
-        "ContactDb",
-        null,
-        1
-    )
+    private val databaseHelper: DatabaseOpenHelper
+
+    init {
+        val appContext = context.applicationContext
+        when (databaseSource) {
+            DatabaseSource.LOCAL -> Unit
+            DatabaseSource.EXTERNAL -> {
+                DatabaseOpenHelper.copyExternalDatabaseIfNeeded(appContext, databaseSource.dbName)
+            }
+        }
+        databaseHelper = DatabaseOpenHelper(
+            appContext,
+            databaseSource.dbName,
+            null,
+            DatabaseOpenHelper.DATABASE_VERSION
+        )
+    }
 
     private fun <T> withDatabase(
         operation: (SQLiteDatabase) -> T

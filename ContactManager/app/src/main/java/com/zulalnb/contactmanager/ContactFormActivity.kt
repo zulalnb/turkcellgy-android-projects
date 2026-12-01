@@ -168,4 +168,9 @@ class ContactFormActivity : AppCompatActivity() {
             .setPositiveButton("Tamam", null)
             .show()
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        contactDAO.close()
+    }
 }

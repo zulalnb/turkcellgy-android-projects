@@ -82,6 +82,11 @@ class MainActivity : AppCompatActivity() {
         resetAndLoadFirstPage()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        contactDAO.close()
+    }
+
     private fun setupAdapter() {
         adapter = ContactAdapter(contactsList) { contact ->
             val intent = Intent(this, ContactFormActivity::class.java).apply {
