@@ -2,8 +2,10 @@ package com.zulalnb.contactmanager
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -24,7 +26,9 @@ import androidx.recyclerview.widget.RecyclerView
 class MainActivity : AppCompatActivity() {
 
     private lateinit var btnNewContact: Button
+    private lateinit var btnEmptyAddContact: Button
     private lateinit var rvContacts: RecyclerView
+    private lateinit var layoutEmptyState: View
 
     private lateinit var contactDAO: ContactDAO
     private lateinit var adapter: ContactAdapter
@@ -33,6 +37,14 @@ class MainActivity : AppCompatActivity() {
     private val pageSize = 20
     private var isLoading = false
     private var isLastPage = false
+
+    private val contactFormLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            resetAndLoadFirstPage()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,9 +59,17 @@ class MainActivity : AppCompatActivity() {
         contactDAO = ContactDAO(this)
 
         btnNewContact = findViewById(R.id.btnNewContact)
+        btnEmptyAddContact = findViewById(R.id.btnEmptyAddContact)
+        layoutEmptyState = findViewById(R.id.layoutEmptyState)
+
         btnNewContact.setOnClickListener {
             val intent = Intent(this, ContactFormActivity::class.java)
-            startActivity(intent)
+            contactFormLauncher.launch(intent)
+        }
+
+        btnEmptyAddContact.setOnClickListener {
+            val intent = Intent(this, ContactFormActivity::class.java)
+            contactFormLauncher.launch(intent)
         }
 
         rvContacts = findViewById(R.id.rvContacts)
@@ -59,10 +79,6 @@ class MainActivity : AppCompatActivity() {
 
         setupAdapter()
         setupScrollListener(layoutManager)
-    }
-
-    override fun onResume() {
-        super.onResume()
         resetAndLoadFirstPage()
     }
 
@@ -71,7 +87,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, ContactFormActivity::class.java).apply {
                 putExtra("id", contact.id)
             }
-            startActivity(intent)
+            contactFormLauncher.launch(intent)
         }
         rvContacts.adapter = adapter
     }
@@ -103,6 +119,7 @@ class MainActivity : AppCompatActivity() {
         isLastPage = firstPage.size < pageSize
 
         adapter.setContacts(firstPage)
+        updateEmptyState(firstPage.isEmpty())
         isLoading = false
     }
 
@@ -117,6 +134,17 @@ class MainActivity : AppCompatActivity() {
             isLastPage = nextPage.size < pageSize
             adapter.appendContacts(nextPage)
         }
+        updateEmptyState((rvContacts.adapter?.itemCount ?: 0) == 0)
         isLoading = false
+    }
+
+    private fun updateEmptyState(isEmpty: Boolean) {
+        if (isEmpty) {
+            layoutEmptyState.visibility = View.VISIBLE
+            rvContacts.visibility = View.GONE
+        } else {
+            layoutEmptyState.visibility = View.GONE
+            rvContacts.visibility = View.VISIBLE
+        }
     }
 }

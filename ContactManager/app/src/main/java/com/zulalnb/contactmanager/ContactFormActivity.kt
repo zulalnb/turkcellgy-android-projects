@@ -97,41 +97,37 @@ class ContactFormActivity : AppCompatActivity() {
             return
         }
 
-        setFormEnabled(false)
-
-        try {
-            if (contact == null) {
-                val newContact = Contact(
-                    firstName = firstName,
-                    lastName = lastName,
-                    email = email
-                )
-                val result = contactDAO.add(newContact)
-                if (result == -1L) {
-                    showErrorDialog("Kişi eklenirken bir hata oluştu.")
-                } else {
-                    contact = contactDAO.getById(result.toInt())
-                    btnDelete.visibility = View.VISIBLE
-                    Toast.makeText(this, "Kişi eklendi.", Toast.LENGTH_SHORT).show()
-                }
+        if (contact == null) {
+            val newContact = Contact(
+                firstName = firstName,
+                lastName = lastName,
+                email = email
+            )
+            val result = contactDAO.add(newContact)
+            if (result == -1L) {
+                showErrorDialog("Kişi eklenirken bir hata oluştu.")
             } else {
-                val updatedContact = Contact(
-                    id = contact?.id,
-                    firstName = firstName,
-                    lastName = lastName,
-                    email = email
-                )
-                val rowsUpdated = contactDAO.update(updatedContact)
-                if (rowsUpdated <= 0) {
-                    showErrorDialog("Kişi güncellenirken bir hata oluştu.")
-                } else {
-                    contact = updatedContact
-                    btnDelete.visibility = View.VISIBLE
-                    Toast.makeText(this, "Kişi güncellendi.", Toast.LENGTH_SHORT).show()
-                }
+                contact = contactDAO.getById(result.toInt())
+                btnDelete.visibility = View.VISIBLE
+                setResult(RESULT_OK)
+                Toast.makeText(this, "Kişi eklendi.", Toast.LENGTH_SHORT).show()
             }
-        } finally {
-            setFormEnabled(true)
+        } else {
+            val updatedContact = Contact(
+                id = contact?.id,
+                firstName = firstName,
+                lastName = lastName,
+                email = email
+            )
+            val rowsUpdated = contactDAO.update(updatedContact)
+            if (rowsUpdated <= 0) {
+                showErrorDialog("Kişi güncellenirken bir hata oluştu.")
+            } else {
+                contact = updatedContact
+                btnDelete.visibility = View.VISIBLE
+                setResult(RESULT_OK)
+                Toast.makeText(this, "Kişi güncellendi.", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -139,15 +135,6 @@ class ContactFormActivity : AppCompatActivity() {
         val inputMethodManager = getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager
         val currentView = currentFocus ?: findViewById(R.id.main)
         inputMethodManager?.hideSoftInputFromWindow(currentView.windowToken, 0)
-    }
-
-    private fun setFormEnabled(enabled: Boolean) {
-        etFirstName.isEnabled = enabled
-        etLastName.isEnabled = enabled
-        etEmail.isEnabled = enabled
-        btnSave.isEnabled = enabled
-        btnDelete.isEnabled = enabled
-        btnBack.isEnabled = enabled
     }
 
     private fun deleteContact() {
@@ -165,6 +152,7 @@ class ContactFormActivity : AppCompatActivity() {
                 if (rowsDeleted <= 0) {
                     showErrorDialog("Kişi silinirken bir hata oluştu.")
                 } else {
+                    setResult(RESULT_OK)
                     Toast.makeText(applicationContext, "Kişi silindi.", Toast.LENGTH_SHORT).show()
                     finish()
                 }
