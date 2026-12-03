@@ -299,17 +299,37 @@
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp">
 
-                        <TextView
-                            android:id="@+id/tvResultBody"
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="monospace"
-                            android:minHeight="96dp"
-                            android:padding="12dp"
-                            android:textColor="@color/result_text"
-                            android:textIsSelectable="true"
-                            android:textSize="12sp"
-                            tools:text="{\n  &quot;id&quot;: 1,\n  &quot;title&quot;: &quot;Networking Basics&quot;\n}" />
+                            android:layout_height="wrap_content">
+
+                            <androidx.core.widget.NestedScrollView
+                                android:id="@+id/scrollResultBody"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fadeScrollbars="false"
+                                android:scrollbars="vertical"
+                                app:layout_constrainedHeight="true"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintHeight_max="280dp"
+                                app:layout_constraintHeight_min="96dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <TextView
+                                    android:id="@+id/tvResultBody"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:minHeight="96dp"
+                                    android:padding="12dp"
+                                    android:textColor="@color/result_text"
+                                    android:textIsSelectable="true"
+                                    android:textSize="12sp"
+                                    tools:text="{\n  &quot;id&quot;: 1,\n  &quot;title&quot;: &quot;Networking Basics&quot;\n}" />
+                            </androidx.core.widget.NestedScrollView>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

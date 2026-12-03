@@ -18,6 +18,6 @@
     <string name="result_status_format">%1$s • %2$s (HTTP %3$d)</string>
     <string name="result_error_format">%1$s • %2$s (Hata)</string>
     <string name="result_error_status_format">%1$s • %2$s (HTTP %3$d)</string>
-    <string name="result_array_summary">Toplam %1$d kayıt alındı.\n\nİlk kayıt:\n%2$s</string>
+    <string name="result_array_summary">Toplam %1$d kayıt alındı.\n\n%2$s</string>
     <string name="result_delete_success">Silme işlemi başarılı.</string>
 </resources>

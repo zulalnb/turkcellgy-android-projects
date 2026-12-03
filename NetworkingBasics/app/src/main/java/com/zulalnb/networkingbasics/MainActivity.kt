@@ -1,7 +1,9 @@
 package com.zulalnb.networkingbasics
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
+import android.view.MotionEvent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -16,8 +18,10 @@ import com.zulalnb.networkingbasics.network.NetworkResult
 import com.zulalnb.networkingbasics.network.RetrofitClient
 import com.zulalnb.networkingbasics.network.ServiceConstants
 import com.zulalnb.networkingbasics.network.WebService
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Okhttp kütüphanesi, android dünyasında network işlemleri için en fazla tercih edilen kütüphanelerden birisidir.
 
@@ -45,6 +49,25 @@ class MainActivity : AppCompatActivity() {
 
         setupOkHttpButtons()
         setupRetrofitButtons()
+        setupResultScroll()
+    }
+
+    // Dış NestedScrollView'in iç sonuç kutusundaki kaydırmayı kesmesini engeller.
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupResultScroll() {
+        binding.scrollResultBody.setOnTouchListener { view, event ->
+            val canScroll = view.canScrollVertically(1) || view.canScrollVertically(-1)
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                    view.parent.requestDisallowInterceptTouchEvent(canScroll)
+                }
+
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    view.parent.requestDisallowInterceptTouchEvent(false)
+                }
+            }
+            false
+        }
     }
 
     private fun setupOkHttpButtons() = with(binding) {
@@ -166,7 +189,10 @@ class MainActivity : AppCompatActivity() {
 
             when (val result = request()) {
                 is NetworkResult.Success -> {
-                    val formatted = formatter(result.data)
+                    // Uzun JSON listelerini formatlarken UI thread'i bloklamamak için Default dispatcher kullanılır.
+                    val formatted = withContext(Dispatchers.Default) {
+                        formatter(result.data)
+                    }
                     showSuccess(clientName, methodLabel, result.statusCode, formatted)
                     Log.d(
                         TAG,
@@ -190,6 +216,7 @@ class MainActivity : AppCompatActivity() {
         tvResultStatus.text = getString(R.string.result_loading_format, clientName, methodLabel)
         tvResultStatus.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.section_subtitle))
         tvResultBody.text = ""
+        scrollResultBody.scrollTo(0, 0)
     }
 
     private fun showSuccess(
@@ -207,6 +234,7 @@ class MainActivity : AppCompatActivity() {
         )
         tvResultStatus.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_success))
         tvResultBody.text = bodyText
+        scrollResultBody.scrollTo(0, 0)
     }
 
     private fun showError(
@@ -223,11 +251,12 @@ class MainActivity : AppCompatActivity() {
         }
         tvResultStatus.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.status_error))
         tvResultBody.text = errorMessage
+        scrollResultBody.scrollTo(0, 0)
     }
 
     private fun formatPostList(posts: List<Post>): String {
-        val firstItem = posts.firstOrNull()?.let { prettyGson.toJson(it) } ?: "{}"
-        return getString(R.string.result_array_summary, posts.size, firstItem)
+        val allItemsJson = prettyGson.toJson(posts)
+        return getString(R.string.result_array_summary, posts.size, allItemsJson)
     }
 
     private fun sampleCreatePost(): Post = Post(
