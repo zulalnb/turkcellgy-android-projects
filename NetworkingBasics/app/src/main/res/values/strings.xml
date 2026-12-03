@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Networking Basics</string>
+
+    <string name="section_okhttp">OkHttp</string>
+    <string name="section_okhttp_subtitle">OkHttp ile HTTP istekleri</string>
+    <string name="section_retrofit">Retrofit</string>
+    <string name="section_retrofit_subtitle">Retrofit ile HTTP istekleri</string>
+
+    <string name="http_get_object">GET Object</string>
+    <string name="http_get_array">GET Array</string>
+    <string name="http_post">POST</string>
+    <string name="http_put">PUT</string>
+    <string name="http_delete">DELETE</string>
+
+    <string name="section_result">Canlı Çıktı</string>
+    <string name="result_placeholder">Bir istek butonuna dokunun…</string>
+    <string name="result_loading_format">%1$s • %2$s — İstek gönderiliyor…</string>
+    <string name="result_status_format">%1$s • %2$s (HTTP %3$d)</string>
+    <string name="result_error_format">%1$s • %2$s (Hata)</string>
+    <string name="result_error_status_format">%1$s • %2$s (HTTP %3$d)</string>
+    <string name="result_array_summary">Toplam %1$d kayıt alındı.\n\nİlk kayıt:\n%2$s</string>
+    <string name="result_delete_success">Silme işlemi başarılı.</string>
+</resources>
