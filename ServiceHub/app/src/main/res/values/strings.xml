@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Service Hub</string>
+    <string name="hint_first_name">Ad</string>
+    <string name="hint_last_name">Soyad</string>
+    <string name="hint_service_category">Hizmet Kategorisi</string>
+    <string name="hint_email">E-posta</string>
+    <string name="hint_password">Şifre</string>
+    <string name="error_first_name_required">Ad alanı boş bırakılamaz</string>
+    <string name="error_last_name_required">Soyad alanı boş bırakılamaz</string>
+    <string name="error_service_category_required">Hizmet kategorisi boş bırakılamaz</string>
+    <string name="error_email_required">E-posta alanı boş bırakılamaz</string>
+    <string name="error_email_invalid">Geçerli bir e-posta adresi girin</string>
+    <string name="error_password_required">Şifre alanı boş bırakılamaz</string>
+    <string name="error_password_too_short">Şifre en az 6 karakter olmalıdır</string>
+    <string name="error_email_already_in_use">Bu e-posta adresi zaten kayıtlı</string>
+    <string name="error_registration_failed">Kayıt işlemi başarısız oldu</string>
+    <string name="message_registration_success">Kayıt başarılı</string>
+    <string name="action_sign_in">Giriş Yap</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="dialog_sign_out_title">Çıkış Yap</string>
+    <string name="dialog_sign_out_message">Oturumunuzu kapatmak istediğinizden emin misiniz?</string>
+    <string name="message_signed_out">Çıkış yapıldı</string>
+    <string name="error_database_save_failed">Kullanıcı bilgileri kaydedilemedi</string>
+    <string name="message_users_updated">Yeni veri geldi (%1$d kullanıcı)</string>
+    <string name="error_database_load_failed">Veriler yüklenemedi: %1$s</string>
+</resources>
