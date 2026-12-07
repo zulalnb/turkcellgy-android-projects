@@ -196,6 +196,7 @@ class SignInActivity : AppCompatActivity() {
             }
     }
 
+    // users ve metadata düğümlerini aynı sunucu zaman damgasıyla atomik olarak tek seferde yazar.
     private fun saveUserToDatabase(firebaseUser: FirebaseUser, user: User) {
         val userData = hashMapOf(
             KEY_FIRST_NAME to user.firstName,
@@ -218,6 +219,7 @@ class SignInActivity : AppCompatActivity() {
                         R.string.message_registration_success,
                         Toast.LENGTH_SHORT
                     ).show()
+                    setResult(RESULT_OK)
                     finish()
                 } else {
                     rollbackAuthUser(firebaseUser, dbTask.exception)
@@ -225,6 +227,7 @@ class SignInActivity : AppCompatActivity() {
             }
     }
 
+    // DB kaydı başarısız olursa Auth'ta yetim kullanıcı kalmaması için siler; silme de başarısızsa oturumu kapatır.
     private fun rollbackAuthUser(firebaseUser: FirebaseUser, dbException: Exception?) {
         firebaseUser.delete()
             .addOnCompleteListener(this) { deleteTask ->

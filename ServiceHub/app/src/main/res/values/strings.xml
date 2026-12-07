@@ -22,6 +22,9 @@
     <string name="dialog_sign_out_message">Oturumunuzu kapatmak istediğinizden emin misiniz?</string>
     <string name="message_signed_out">Çıkış yapıldı</string>
     <string name="error_database_save_failed">Kullanıcı bilgileri kaydedilemedi</string>
-    <string name="message_users_updated">Yeni veri geldi (%1$d kullanıcı)</string>
-    <string name="error_database_load_failed">Veriler yüklenemedi: %1$s</string>
+    <string name="action_new_records">Yeni kayıtlar</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="error_pagination_failed">Veriler yüklenirken bir hata oluştu</string>
+    <string name="empty_service_providers">Henüz hizmet sağlayıcı bulunmuyor</string>
+    <string name="format_full_name">%1$s %2$s</string>
 </resources>
