@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Map Notes</string>
+    <string name="title_activity_maps">MapsActivity</string>
+    <string name="popup_title_new">Yeni Not Ekle</string>
+    <string name="popup_title_edit">Not Detayı</string>
+    <string name="hint_place_title">Başlık</string>
+    <string name="hint_place_detail">Detay</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="error_title_required">Başlık boş bırakılamaz</string>
+</resources>
