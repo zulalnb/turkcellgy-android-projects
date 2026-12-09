@@ -16,12 +16,18 @@ class SmsReceiver : BroadcastReceiver() {
 
         val sender = messages.firstNotNullOfOrNull {
             it.displayOriginatingAddress ?: it.originatingAddress
-        }
+        } ?: context.getString(R.string.unknown_sender)
         val messageContent = messages.joinToString(separator = "") {
             it.displayMessageBody ?: it.messageBody.orEmpty()
         }
 
         Log.d(TAG, "SMS received from=$sender, body=$messageContent")
+        BroadcastStore.onSystemSmsReceived(
+            BroadcastMessage(
+                sender = sender,
+                body = messageContent,
+            ),
+        )
     }
 
     private companion object {
