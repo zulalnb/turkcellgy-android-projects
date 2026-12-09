@@ -1,43 +1,50 @@
 package com.zulalnb.notificationbasics
 
 import android.Manifest
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var etNotificationTitle: TextInputEditText
     private lateinit var etNotificationMessage: TextInputEditText
     private lateinit var tvNotificationStatus: TextView
+    private var shouldSendAfterPermission = false
+
+    private val prefs by lazy {
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+    }
 
     private val requestNotificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            val sendNow = shouldSendAfterPermission
+            shouldSendAfterPermission = false
+
             if (isGranted) {
-                createNotification()
+                if (sendNow) {
+                    createNotification()
+                }
             } else {
                 Toast.makeText(
                     this,
                     getString(R.string.permission_denied_message),
-                    Toast.LENGTH_SHORT
+                    Toast.LENGTH_SHORT,
                 ).show()
             }
         }
@@ -58,15 +65,19 @@ class MainActivity : AppCompatActivity() {
         etNotificationMessage = findViewById(R.id.etNotificationMessage)
         tvNotificationStatus = findViewById(R.id.tvNotificationStatus)
 
-        createNotificationChannel()
+        NotificationHelper.createNotificationChannel(this)
+
+        if (savedInstanceState == null) {
+            ensureNotificationPermission(sendWhenGranted = false)
+        }
 
         val btnCreateNotification = findViewById<MaterialButton>(R.id.btnCreateNotification)
         btnCreateNotification.setOnClickListener {
-            requestPermissionAndCreateNotification()
+            ensureNotificationPermission(sendWhenGranted = true)
         }
     }
 
-    private fun requestPermissionAndCreateNotification() {
+    private fun ensureNotificationPermission(sendWhenGranted: Boolean) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val isPermissionGranted = ContextCompat.checkSelfPermission(
                 this,
@@ -74,68 +85,98 @@ class MainActivity : AppCompatActivity() {
             ) == PackageManager.PERMISSION_GRANTED
 
             if (isPermissionGranted) {
-                createNotification()
-            } else {
-                requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                if (sendWhenGranted) {
+                    createNotification()
+                }
+                return
+            }
+
+            val hasRequestedBefore = prefs.getBoolean(KEY_PERMISSION_REQUESTED, false)
+            when {
+                shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) -> {
+                    showPermissionRationaleDialog(sendWhenGranted)
+                }
+                hasRequestedBefore -> {
+                    showNotificationSettingsDialog()
+                }
+                else -> {
+                    launchNotificationPermissionRequest(sendWhenGranted)
+                }
             }
         } else {
-            createNotification()
+            if (NotificationManagerCompat.from(this).areNotificationsEnabled()) {
+                if (sendWhenGranted) {
+                    createNotification()
+                }
+            } else {
+                showNotificationSettingsDialog()
+            }
         }
     }
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.channel_name),
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = getString(R.string.channel_description)
-            }
-            notificationManager.createNotificationChannel(channel)
+    private fun launchNotificationPermissionRequest(sendWhenGranted: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            shouldSendAfterPermission = sendWhenGranted
+            prefs.edit { putBoolean(KEY_PERMISSION_REQUESTED, true) }
+            requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
+    }
+
+    private fun showPermissionRationaleDialog(sendWhenGranted: Boolean) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.permission_rationale_title)
+            .setMessage(R.string.permission_rationale_message)
+            .setPositiveButton(R.string.action_allow) { _, _ ->
+                launchNotificationPermissionRequest(sendWhenGranted)
+            }
+            .setNegativeButton(R.string.action_not_now, null)
+            .show()
+    }
+
+    private fun showNotificationSettingsDialog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.permission_settings_title)
+            .setMessage(R.string.permission_settings_message)
+            .setPositiveButton(R.string.action_open_settings) { _, _ ->
+                openAppNotificationSettings()
+            }
+            .setNegativeButton(R.string.action_not_now, null)
+            .show()
+    }
+
+    private fun openAppNotificationSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            }
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = android.net.Uri.fromParts("package", packageName, null)
+            }
+        }
+        startActivity(intent)
     }
 
     fun createNotification() {
-        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-
         val title = etNotificationTitle.text?.toString()?.trim()
             ?.takeIf { it.isNotEmpty() }
             ?: getString(R.string.default_notification_title)
         val message = etNotificationMessage.text?.toString()?.trim()
             ?.takeIf { it.isNotEmpty() }
             ?: getString(R.string.default_notification_message)
-        val sentTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+        val sentTime = NotificationHelper.currentTimeFormatted()
 
-        val notificationIntent = Intent(this, NotificationActivity::class.java).apply {
-            putExtra(NotificationActivity.EXTRA_TITLE, title)
-            putExtra(NotificationActivity.EXTRA_MESSAGE, message)
-            putExtra(NotificationActivity.EXTRA_TIME, sentTime)
-        }
-
-        val pendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            notificationIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        NotificationHelper.showNotification(
+            context = this,
+            title = title,
+            message = message,
+            sentTime = sentTime,
         )
-
-        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(message)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
-            .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setContentIntent(pendingIntent)
-
-        notificationManager.notify(NOTIFICATION_ID, builder.build())
         tvNotificationStatus.text = getString(R.string.status_sent, sentTime)
     }
 
     companion object {
-        private const val CHANNEL_ID = "notification_basics_high_channel"
-        private const val NOTIFICATION_ID = 1
+        private const val PREFS_NAME = "notification_permission_prefs"
+        private const val KEY_PERMISSION_REQUESTED = "post_notifications_requested"
     }
 }
