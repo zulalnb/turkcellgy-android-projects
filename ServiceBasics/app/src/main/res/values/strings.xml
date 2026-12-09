@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Service Basics</string>
+    <string name="service_connected_result">Service connected: %1$d</string>
+</resources>
