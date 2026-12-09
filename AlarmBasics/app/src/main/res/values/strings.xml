@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alarm Basics</string>
+
+    <!-- Main screen -->
+    <string name="main_subtitle">Hızlı ve basit alarm kurulumu</string>
+    <string name="alarm_time_placeholder">--:--</string>
+    <string name="alarm_status_none">Aktif alarm yok</string>
+    <string name="alarm_detail_none">Yeni bir alarm kurmak için aşağıdaki butona dokunun.</string>
+    <string name="alarm_status_active">Alarm kurulu</string>
+    <string name="alarm_detail_today">Bugün %1$s için kuruldu</string>
+    <string name="alarm_detail_tomorrow">Yarın %1$s için kuruldu</string>
+    <string name="action_set_alarm">Alarm Kur</string>
+    <string name="action_change_alarm">Saati Değiştir</string>
+    <string name="action_cancel_alarm">Alarmı İptal Et</string>
+    <string name="time_picker_title">Alarm Saati Seçiniz</string>
+    <string name="snackbar_alarm_set_today">Alarm bugün %1$s için kuruldu</string>
+    <string name="snackbar_alarm_set_tomorrow">Alarm yarın %1$s için kuruldu</string>
+    <string name="snackbar_alarm_cancelled">Alarm iptal edildi</string>
+    <string name="cd_alarm_icon">Alarm ikonu</string>
+
+    <!-- Alarm ringing screen -->
+    <string name="alarm_ringing_title">Alarm Çalıyor</string>
+    <string name="alarm_ringing_subtitle">Uyanma zamanı! Kapatmak için aşağıdaki butona dokunun.</string>
+    <string name="action_close_alarm">Alarmı Kapat</string>
+</resources>
