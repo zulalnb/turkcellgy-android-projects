@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Bildirim Merkezi</string>
+
+    <!-- Ana Ekran -->
+    <string name="main_toolbar_title">Bildirim Merkezi</string>
+    <string name="main_header_title">Bildirim Oluştur</string>
+    <string name="main_header_subtitle">Başlık ve mesajı düzenleyerek cihazınıza anında test bildirimi gönderebilirsiniz.</string>
+    <string name="hint_notification_title">Bildirim Başlığı</string>
+    <string name="hint_notification_message">Bildirim Mesajı</string>
+    <string name="default_notification_title">Yeni Görev Hatırlatması</string>
+    <string name="default_notification_message">Bugünkü planlanan görevinizi tamamlamayı unutmayın.</string>
+    <string name="btn_send_notification">Bildirim Gönder</string>
+    <string name="status_ready">Henüz bildirim gönderilmedi. Hazır olduğunuzda yukarıdaki butona dokunun.</string>
+    <string name="status_sent">Son bildirim %1$s saatinde gönderildi.</string>
+    <string name="permission_denied_message">Bildirim gösterebilmek için bildirim izni gereklidir.</string>
+    <string name="cd_notification_icon">Bildirim ikonu</string>
+
+    <!-- Bildirim Kanalı -->
+    <string name="channel_name">Görev ve Hatırlatma Bildirimleri</string>
+    <string name="channel_description">Uygulama içinden oluşturulan önemli hatırlatma ve bilgi bildirimlerini gösterir.</string>
+
+    <!-- Bildirim Detay Ekranı -->
+    <string name="detail_toolbar_title">Bildirim Detayı</string>
+    <string name="detail_badge_label">Gelen Bildirim</string>
+    <string name="detail_sent_time">Gönderim: %1$s</string>
+    <string name="detail_empty_title">Bildirim Bulunamadı</string>
+    <string name="detail_empty_message">Bu ekran doğrudan açıldı veya bildirime ait mesaj içeriği iletilmedi.</string>
+    <string name="btn_back_home">Ana Ekrana Dön</string>
+    <string name="cd_navigate_back">Geri dön</string>
+</resources>
