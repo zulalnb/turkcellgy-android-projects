@@ -19,6 +19,7 @@ Uygulama projelerinin yanı sıra Android platformunun çalışma yapısını ve
 | [Activity Yapısı ve Yaşam Döngüsü](.documents/activity-lifeycycle.md)                                | Activity lifecycle metotları ve yaşam döngüsü yönetimi                                  |
 | [Fragments](.documents/fragments.md)                                                                 | Fragment kullanımı, çoklu Fragment yerleşimleri ve Fragment yaşam döngüsü               |
 | [RecyclerView](.documents/recyclerview.md)                                                           | RecyclerView, Adapter, ViewHolder ve LayoutManager yapısı                               |
+| [Android Studio](.documents/android-studio.md) | Android Studio araçları, kod düzenleme, derleme, çalıştırma ve hata ayıklama |
 
 ## Eğitimler
 
@@ -26,7 +27,7 @@ Uygulama projelerinin yanı sıra Android platformunun çalışma yapısını ve
 | --------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Android Programlama 101](#android-programlama-101) | Giriş, tasarım işlemleri, standart yapılar ve kullanımları                  |
 | [Android Programlama 201](#android-programlama-201) | Listeleme yapıları ve listeleme yapıları üzerinde detaylı işlemler         |
-| [Android Programlama 301](#android-programlama-301) | Depolama, internet tabanlı işlemler, konum işlemleri ve arka plan işlemleri  _(yakında)_  |
+| [Android Programlama 301](#android-programlama-301) | Depolama, internet tabanlı işlemler, konum işlemleri ve arka plan işlemleri |
 
 ## Android Programlama 101
 
@@ -221,9 +222,93 @@ Uygulama projelerinin yanı sıra Android platformunun çalışma yapısını ve
 
 ## Android Programlama 301
 
-301 eğitimi kapsamında geliştirilen uygulamalar ve ilgili ders konuları bu bölümde listelenecektir.
+301 eğitimi kapsamında geliştirilen uygulamalar ve ilgili ders konuları aşağıda listelenmiştir.
 
-**Genel konular:** Depolama, internet tabanlı işlemler, konum işlemleri ve arka plan işlemleri.
+<table>
+  <thead>
+    <tr>
+      <th>App</th>
+      <th>Konu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2"><strong>Depolama İşlemleri</strong></td>
+    </tr>
+    <tr>
+      <td><a href="ThemePreference/">Theme Preference</a></td>
+      <td>Shared Preferences Lab</td>
+    </tr>
+    <tr>
+      <td><a href="TodoListDatabase/">Todo List Database</a></td>
+      <td>Yerel Veritabanı CRUD</td>
+    </tr>
+    <tr>
+      <td><a href="ContactManager/">Contact Manager</a></td>
+      <td>Yerel Veritabanı Lab<br>Hazır Veritabanı Kullanımı</td>
+    </tr>
+    <tr>
+      <td><a href="FileManagerBasics/">File Manager Basics</a></td>
+      <td>Dosya İşlemleri</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>Çalışma Alanı</strong></td>
+    </tr>
+    <tr>
+      <td><a href="PersonJson/">Person Json</a></td>
+      <td>Gradle Lab</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>İnternet Tabanlı İşlemler</strong></td>
+    </tr>
+    <tr>
+      <td><a href="NetworkingBasics/">Networking Basics</a></td>
+      <td>OkHttp Lab<br>Retrofit Lab</td>
+    </tr>
+    <tr>
+      <td><a href="ServiceHub/">Service Hub</a></td>
+      <td>Firebase Lab</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>İleri Lokasyon İşlemleri</strong></td>
+    </tr>
+    <tr>
+      <td><a href="MapNotes/">Map Notes</a></td>
+      <td>Konum Lab</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>İleri Android</strong></td>
+    </tr>
+    <tr>
+      <td><a href="ServiceBasics/">Service Basics</a></td>
+      <td>Service Kullanımı</td>
+    </tr>
+    <tr>
+      <td><a href="BroadcastBasics/">Broadcast Basics</a></td>
+      <td>Broadcast Receiver<br>Broadcast Yayınlama</td>
+    </tr>
+    <tr>
+      <td><a href="NotificationBasics/">Notification Basics</a></td>
+      <td>Bildirim Oluşturma<br>Push Notification</td>
+    </tr>
+  </tbody>
+</table>
+
+### Ele Alınan Konular
+
+- Shared Preferences ile basit kullanıcı tercihlerini saklama
+- Yerel veritabanında kayıt oluşturma, okuma, güncelleme ve silme (CRUD)
+- Dosya oluşturma, dosyaya yazma ve dosyadan okuma
+- Gradle yapılandırması ve bağımlılık yönetimi
+- OkHttp ve Retrofit ile ağ istekleri yapma
+- Firebase servisleriyle uygulama geliştirme
+- Android’de harita ve konum özelliklerini kullanma
+- Service ile arka plan işlemlerini yürütme
+- Broadcast Receiver ile sistem ve uygulama yayınlarını dinleme
+- Broadcast yayınlama
+- Yerel bildirim oluşturma ve push notification kavramları
+
+**Genel konular:** Veri saklama, dosya işlemleri, Gradle, ağ iletişimi, Firebase, konum servisleri ve Android’in arka plan bileşenleri.
 
 ## Projeleri Açma
 

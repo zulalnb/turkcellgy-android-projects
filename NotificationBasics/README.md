@@ -22,7 +22,7 @@ Bildirimler zamanında ve ilgili bir bilgi sunduğunda yararlıdır. Gereksiz ve
 
 ## Yerel Bildirim ve Push Notification
 
-**Yerel bildirim**, uygulamanın cihaz üzerinde oluşturduğu bildirimdir. Bu projede kullanıcı başlık ve mesaj alanlarını doldurup bildirim oluşturma düğmesine bastığında yerel bildirim gösterilir. Bu işlem için sunucuya mesaj gönderilmesi gerekmez.
+**Yerel bildirim**, uygulamanın cihaz üzerinde oluşturduğu bildirimdir. Bu projede kullanıcı başlık ve mesaj alanlarını doldurup bildirim oluşturma butonuna bastığında yerel bildirim gösterilir. Bu işlem için sunucuya mesaj gönderilmesi gerekmez.
 
 **Push notification**, uygulama dışında bir sistemden, genellikle uygulama sunucusu üzerinden Firebase Cloud Messaging’e (FCM) gönderilen ve FCM aracılığıyla cihaza ulaştırılan mesajdır. Uygulama, aldığı mesajın içeriğini işleyebilir ve uygun durumda kullanıcıya bildirim gösterebilir. Push notification gönderimi için FCM yapılandırmasının yanı sıra mesajı gönderecek bir kaynak gerekir; bu projede bir sunucu tarafı gönderim sistemi bulunmaz.
 
@@ -31,7 +31,7 @@ Bildirimler zamanında ve ilgili bir bilgi sunduğunda yararlıdır. Gereksiz ve
 Projede bildirim oluşturma akışı şu adımlardan oluşur:
 
 1. Uygulama açıldığında bildirim kanalı hazırlanır.
-2. Kullanıcı başlık ve mesajı girip bildirim oluşturma düğmesine dokunur.
+2. Kullanıcı başlık ve mesajı girip bildirim oluşturma butonuna dokunur.
 3. Android 13 (API 33) ve üzerindeki cihazlarda uygulama, bildirim göstermek için `POST_NOTIFICATIONS` izni ister.
 4. İzin verilmişse `NotificationCompat.Builder` ile bildirim hazırlanıp gösterilir.
 5. Bildirime dokunulduğunda `PendingIntent`, `NotificationActivity` ekranını açar. Bildirimin başlık ve mesaj bilgileri bu ekrana aktarılır.
@@ -88,7 +88,7 @@ Projede FCM için varsayılan bildirim simgesi ve kanal kimliği manifest meta-d
 
 Projeyi Android Studio’da açıp çalıştırabilirsiniz. FCM ile mesaj alabilmek için projeyi Firebase’de bir Android uygulaması olarak kaydetmek, Firebase’in sağladığı `google-services.json` dosyasını `app/` modülüne eklemek ve Cloud Messaging yapılandırmasını tamamlamak gerekir. Firebase Android kurulum adımları için [FCM Android kurulum kılavuzuna](https://firebase.google.com/docs/cloud-messaging/android/get-started) bakabilirsiniz.
 
-Yerel bildirim oluşturma akışını denemek için uygulamayı çalıştırıp başlık ve mesaj alanlarını doldurun, ardından bildirim oluşturma düğmesine dokunun. Android 13 ve üzeri cihazlarda bildirim iznini verin.
+Yerel bildirim oluşturma akışını denemek için uygulamayı çalıştırıp başlık ve mesaj alanlarını doldurun, ardından bildirim oluşturma butonuna dokunun. Android 13 ve üzeri cihazlarda bildirim iznini verin.
 
 ## Öğrenilen Konular
 

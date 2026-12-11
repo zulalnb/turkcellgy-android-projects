@@ -151,7 +151,7 @@ Bir kişi düzenlenirken o kişinin kendi `id` değeri kontrol dışında tutulu
 1. `MainActivity`, `DatabaseConfig` içinde seçilen kaynağa göre `ContactDAO` oluşturur.
 2. Varsayılan `EXTERNAL` kaynağı seçiliyse `db_contact.db` ilk kullanımda uygulamanın veritabanı alanına kopyalanır.
 3. Kişi listesi ad ve soyada göre sıralanarak ilk 20 kayıt hâlinde yüklenir.
-4. Kullanıcı yeni kişi ekleme düğmesiyle form ekranını açar.
+4. Kullanıcı yeni kişi ekleme butonuyla form ekranını açar.
 5. Formdaki bilgiler doğrulanır ve yeni kişi veritabanına kaydedilir.
 6. Listedeki bir kişiye dokunulduğunda aynı form, mevcut bilgilerle düzenleme amacıyla açılır.
 7. Kayıt güncellendiğinde veya silindiğinde kişi listesi yeniden yüklenir.

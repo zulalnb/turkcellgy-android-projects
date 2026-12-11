@@ -49,7 +49,7 @@ metadata/
 
 Kayıt formunda ad, soyad, hizmet kategorisi, e-posta ve şifre bilgileri alınır. Form gönderilmeden önce boş alanlar, e-posta biçimi ve en az altı karakterlik şifre koşulu kontrol edilir.
 
-Firebase Authentication hesabı başarıyla oluşturduktan sonra Firebase UID’si profil kaydının anahtarı olarak kullanılır. E-posta veya şifreyle ilgili hatalar form alanlarında gösterilir; kayıt sırasında işlem devam ederken form düğmesi devre dışı bırakılıp yüklenme göstergesi açılır.
+Firebase Authentication hesabı başarıyla oluşturduktan sonra Firebase UID’si profil kaydının anahtarı olarak kullanılır. E-posta veya şifreyle ilgili hatalar form alanlarında gösterilir; kayıt sırasında işlem devam ederken form butonu devre dışı bırakılıp yüklenme göstergesi açılır.
 
 Profilin veritabanına yazılması başarısız olursa Authentication’da profil verisi olmayan bir hesap bırakmamak için oluşturulan hesap silinmeye çalışılır. Hesap silme işlemi de başarısız olursa oturum kapatılır.
 
@@ -94,11 +94,11 @@ Activity arka plana geçtiğinde gereksiz ağ ve pil kullanımını önlemek iç
 ## Kullanıcı Deneyimi Tercihleri
 
 - **Yükleme göstergesi:** İlk yükleme ve sonraki sayfa istekleri sırasında listenin altında ilerleme göstergesi yer alır.
-- **Sayfa bazlı hata ve tekrar deneme:** Sayfa yükleme başarısız olduğunda hata durumu ve tekrar deneme düğmesi gösterilir.
+- **Sayfa bazlı hata ve tekrar deneme:** Sayfa yükleme başarısız olduğunda hata durumu ve tekrar deneme butonu gösterilir.
 - **Boş durum:** Henüz hizmet sağlayıcı yoksa boş liste yerine açıklayıcı bir mesaj ve ekleme yönlendirmesi sunulur.
-- **Yeni kayıt göstergesi:** Kullanıcı listenin üst kısmında değilken yeni kayıt gelirse, yukarı dönme düğmesi gösterilir. Kullanıcı düğmeye bastığında listenin başına yumuşak kaydırma yapılır.
+- **Yeni kayıt göstergesi:** Kullanıcı listenin üst kısmında değilken yeni kayıt gelirse, yukarı dönme butonu gösterilir. Kullanıcı butona bastığında listenin başına yumuşak kaydırma yapılır.
 - **Form doğrulama:** Eksik veya geçersiz alanlar form üzerinde açıklanır; kullanıcı yazmaya başladığında ilgili hata temizlenir ve ilk hatalı alana odaklanılır.
-- **Kayıt sırasında durum bildirimi:** Tekrarlı gönderimi önlemek için kayıt düğmesi işlem boyunca devre dışı kalır ve yüklenme göstergesi görünür.
+- **Kayıt sırasında durum bildirimi:** Tekrarlı gönderimi önlemek için kayıt butonu işlem boyunca devre dışı kalır ve yüklenme göstergesi görünür.
 - **Çıkış onayı:** Oturumu kapatmadan önce kullanıcıdan onay istenir.
 - **Yaşam döngüsüne uyum:** Firebase dinleyicileri ekran görünürken etkin tutulur, ekran durduğunda kaldırılır.
 
@@ -114,7 +114,7 @@ Yeni kayıt göstergesi, listeye yeni bir kayıt eklendiğinde kullanıcıyı ot
 6. Form doğrulanır ve Firebase Authentication hesabı oluşturulur.
 7. Profil ile liste metaverisi Realtime Database’e yazılır.
 8. Başarılı kayıt sonrası ana ekrana dönülür ve yeni kayıt listeye eklenir.
-9. Kullanıcı oturum açmış durumdaysa düğme üzerinden çıkış onayı verip oturumu kapatabilir.
+9. Kullanıcı oturum açmış durumdaysa buton üzerinden çıkış onayı verip oturumu kapatabilir.
 
 ## Kullanılan Teknolojiler
 

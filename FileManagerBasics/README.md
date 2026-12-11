@@ -1,6 +1,6 @@
 # File Manager Basics
 
-Bu proje, Android uygulamalarında dosyaya metin yazma ve dosyadan metin okuma işlemlerini gösterir. Kullanıcı **Yaz** düğmesine dokunarak örnek metni uygulamaya ait bir dosyaya kaydeder; **Oku** düğmesiyle dosya içeriğini ekranda görüntüler.
+Bu proje, Android uygulamalarında dosyaya metin yazma ve dosyadan metin okuma işlemlerini gösterir. Kullanıcı **Yaz** butonuna dokunarak örnek metni uygulamaya ait bir dosyaya kaydeder; **Oku** butonuyla dosya içeriğini ekranda görüntüler.
 
 ## Ekran Görüntüsü
 
@@ -22,10 +22,10 @@ Bu uygulama, dosyayı `getExternalFilesDir(null)` ile alınan **uygulamaya özel
 
 ## Uygulamadaki Akış
 
-1. **Yaz** düğmesine dokunulduğunda uygulamaya özel depolama alanında `files` adlı bir klasör oluşturulur.
+1. **Yaz** butonuna dokunulduğunda uygulamaya özel depolama alanında `files` adlı bir klasör oluşturulur.
 2. Bu klasörün içine `sample.txt` dosyası açılır.
 3. `"Dosya içeriği değeri"` metni dosyaya yazılır. Dosya daha önce varsa `FileOutputStream` içeriği yeniden yazar.
-4. **Oku** düğmesine dokunulduğunda `sample.txt` okunur.
+4. **Oku** butonuna dokunulduğunda `sample.txt` okunur.
 5. Okunan metin ekrandaki **Dosya İçeriği** alanında gösterilir.
 
 Dosya yolu, `getExternalFilesDir(null)` ile elde edilen uygulamaya özel dizinin altındaki `files/sample.txt` konumudur. Bu dosyanın uygulama dışındaki kullanıcı dosyalarıyla karıştırılmaması gerekir.
@@ -76,17 +76,17 @@ Android’de dosyanın kullanım amacına göre uygun depolama alanını seçmek
 
 ## Önemli Noktalar
 
-- Dosyayı okumadan önce yazma işleminin tamamlanmış olması gerekir. Uygulamayı ilk kez açtıktan sonra önce **Yaz**, ardından **Oku** düğmesine basın.
+- Dosyayı okumadan önce yazma işleminin tamamlanmış olması gerekir. Uygulamayı ilk kez açtıktan sonra önce **Yaz**, ardından **Oku** butonuna basın.
 - Gerçek uygulamalarda dosya okuma ve yazma hataları ele alınmalıdır. Dosya bulunamadığında, depolama alanı kullanılamadığında veya işlem başarısız olduğunda uygun hata durumu kullanıcıya gösterilmelidir.
-- Dosya işlemleri bu örnekte basit bir eğitim akışı olarak doğrudan düğme olaylarından başlatılır. Büyük dosyalar veya uzun süren işlemler ana iş parçacığında yapılmamalıdır; arayüzün yanıt verebilir kalması için arka plan iş parçacığı ya da Kotlin coroutine’leri kullanılmalıdır.
+- Dosya işlemleri bu örnekte basit bir eğitim akışı olarak doğrudan buton olaylarından başlatılır. Büyük dosyalar veya uzun süren işlemler ana iş parçacığında yapılmamalıdır; arayüzün yanıt verebilir kalması için arka plan iş parçacığı ya da Kotlin coroutine’leri kullanılmalıdır.
 - Kullanıcının seçtiği veya uygulamalar arasında paylaşılması gereken dosyalar için uygulamaya özel dizin yerine uygun paylaşılan depolama API’leri tercih edilmelidir.
 
 ## Proje Yapısı
 
 | Dosya | Açıklama |
 | --- | --- |
-| `MainActivity.kt` | Yaz ve Oku düğmelerinin davranışını, dosyaya yazma ve dosyadan okuma işlemlerini yönetir. |
-| `activity_main.xml` | Başlık, açıklama, işlem düğmeleri ve okunan içeriğin gösterildiği arayüzü tanımlar. |
+| `MainActivity.kt` | Yaz ve Oku butonlarının davranışını, dosyaya yazma ve dosyadan okuma işlemlerini yönetir. |
+| `activity_main.xml` | Başlık, açıklama, işlem butonkarı ve okunan içeriğin gösterildiği arayüzü tanımlar. |
 | `AndroidManifest.xml` | Uygulama etkinliğini tanımlar. Proje, uygulamaya özel dizin kullandığı için genel depolama izni istemez. |
 
 ## Kullanılan Teknolojiler
