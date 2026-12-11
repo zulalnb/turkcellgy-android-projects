@@ -58,13 +58,35 @@ Bildirim oluşturulurken bir `PendingIntent` tanımlanır. Kullanıcı bildirime
 
 ## Firebase Cloud Messaging
 
-FCM, uygulamanın sunucu tarafıyla cihaz arasında push mesajlarının iletilmesini sağlar. Android uygulamasında mesajları karşılamak için `FirebaseMessagingService` sınıfından türeyen bir servis kullanılır. Bu projedeki `NotificationService`, `onMessageReceived()` metodunda gelen mesajın başlık ve metin alanlarını okur; kullanılabilir içerik varsa `NotificationHelper` üzerinden bildirim gösterir.
+Firebase Cloud Messaging (FCM), uygulamaya sunucu veya başka bir FCM istemcisi üzerinden push mesajı iletilmesini sağlar. Android uygulamasında mesajları karşılamak için `FirebaseMessagingService` sınıfından türeyen bir servis kullanılır.
 
-FCM mesajları uygulamanın açık veya arka planda olmasına ve mesajın türüne göre farklı ele alınabilir. Örneğin, klasik FCM akışında uygulama arka plandayken bildirim içeren mesajlar genellikle sistem tepsisinde doğrudan gösterilir; yalnızca veri içeren mesajlar servis tarafından işlenebilir. Bu nedenle `onMessageReceived()` her mesaj türünde ve uygulama durumunda aynı şekilde çağrılmaz. [FCM mesajlarını alma](https://firebase.google.com/docs/cloud-messaging/android/receive-messages)
+Bu projedeki `NotificationService`, uygulama açıkken veya FCM mesajının servis tarafından işlendiği durumlarda `onMessageReceived()` metodunda başlık ve mesaj metnini alır. İçerik `NotificationHelper` üzerinden bildirim olarak gösterilir. Mesaj başlığı ve metni hem `notification` içeriğinden hem de `data` alanlarından okunabilir.
 
-Projede FCM için varsayılan bildirim simgesi ve kanal kimliği manifest meta-data alanlarında tanımlanmıştır. Böylece FCM SDK’sının sistem tarafından gösterdiği bildirimlerde de varsayılan değerler kullanılabilir.
+FCM mesajları uygulamanın açık veya arka planda olmasına ve mesajın türüne göre farklı ele alınabilir. Örneğin, klasik FCM akışında uygulama arka plandayken bildirim içeren mesajlar genellikle bildirim panelinde doğrudan gösterilir; yalnızca veri içeren mesajlar servis tarafından işlenebilir. Bu nedenle `onMessageReceived()` her mesaj türünde ve uygulama durumunda aynı şekilde çağrılmaz. [FCM mesajlarını alma](https://firebase.google.com/docs/cloud-messaging/android/receive-messages)
 
-> Bu projede FCM mesajlarını **karşılama ve işleme** örneği yer alır. Uygulama token’ını ekranda gösterme, sunucuya kaydetme veya sunucu üzerinden push gönderme akışları projeye dahil değildir.
+### FCM Bildirimine Dokununca Detay Ekranını Açma
+
+Arka planda alınan bildirim içeren bir FCM mesajı bildirim panelinde gösterilebilir ve `onMessageReceived()` çağrılmayabilir. Bu durumda bildirime dokunulduğunda FCM’in oluşturduğu yönlendirme akışına gerekli bilgiler eklenerek uygulamanın `NotificationActivity` ekranının açılması sağlanır.
+
+Bu proje için `NotificationService`, `handleIntent()` metodunu override eder. FCM’in gelen bildirim intent’i üst sınıfa iletilmeden önce bildirim içeriğini kontrol eder; başlık, mesaj, gönderim zamanı ve mesaj kaynağı bilgilerini intent’e ekler. Mesajda özel bir tıklama aksiyonu yoksa `com.zulalnb.notificationbasics.OPEN_NOTIFICATION` aksiyonunu tanımlar. Ardından intent’i `super.handleIntent()` metoduna iletir.
+
+`AndroidManifest.xml` içinde bu aksiyon `NotificationActivity` için tanımlanmıştır. Böylece kullanıcı bildirim panelindeki FCM bildirimine dokunduğunda detay ekranına yönlendirilir. Ekran, intent’ten aldığı başlık, mesaj ve zaman bilgisini gösterir.
+
+`NotificationActivity`, `singleTop` olarak tanımlandığı için zaten mevcut olan bir örneğe yeni bildirim intent’i gelirse `onNewIntent()` çalışır. Bu metot yeni intent’i ekrana yeniden yansıtır.
+
+Uygulama açıkken veya bildirim uygulama tarafından oluşturulduğunda `NotificationHelper`, `NotificationActivity` ekranını doğrudan hedefleyen bir `PendingIntent` kullanır. Böylece yerel bildirim ve uygulama tarafından gösterilen FCM bildirimi dokunulduğunda detay ekranını açar.
+
+FCM bildirim delegation davranışı da manifestte `firebase_messaging_notification_delegation_enabled` değeri `false` olarak ayarlanarak kapatılmıştır. [FCM bildirim delegation API referansı](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/FirebaseMessaging#setNotificationDelegationEnabled(boolean))
+
+### FCM Bildirim Akışı
+
+1. FCM mesajı cihaza ulaşır.
+2. Uygulamanın durumuna ve mesajın türüne göre mesaj ya `onMessageReceived()` içinde işlenir ya da FCM tarafından bildirim panelinde gösterilir.
+3. Servis tarafından işlenen mesajlarda başlık ve metin `NotificationHelper` ile bildirime dönüştürülür.
+4. Arka planda bildirim panelinde gösterilen FCM bildirimi için `handleIntent()` yönlendirme bilgilerini tamamlar.
+5. Kullanıcı bildirime dokunduğunda `NotificationActivity` açılır ve mesaj detayları görüntülenir.
+
+> Bu projede FCM mesajlarını karşılama ve bildirime dokunulduğunda detay ekranına yönlendirme örneği bulunur. Uygulama token’ını sunucuya kaydetme veya sunucu üzerinden push mesajı gönderme akışları projeye dahil değildir.
 
 ## Proje Yapısı
 
@@ -72,7 +94,7 @@ Projede FCM için varsayılan bildirim simgesi ve kanal kimliği manifest meta-d
 | --- | --- |
 | `MainActivity.kt` | Bildirim içeriğini alma, izin akışını yönetme ve yerel bildirim oluşturma işlemlerini yürütür. |
 | `NotificationHelper.kt` | Bildirim kanalını oluşturur, bildirimleri hazırlar ve gösterir. |
-| `NotificationService.kt` | FCM’den gelen mesajları karşılar ve uygun içeriği bildirim olarak gösterir. |
+| `NotificationService.kt` | FCM mesajlarını `onMessageReceived()` içinde işler; `handleIntent()` ile arka plandaki bildirim intent’ini detay ekranına yönlendirecek şekilde tamamlar. |
 | `NotificationActivity.kt` | Bildirime dokunulduğunda açılır ve bildirim içeriğini gösterir. |
 | `AndroidManifest.xml` | Bildirim iznini, FCM servisini, varsayılan bildirim simgesini ve kanal kimliğini tanımlar. |
 
