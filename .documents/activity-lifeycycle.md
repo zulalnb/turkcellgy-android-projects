@@ -183,14 +183,12 @@ Bu metot, Activity'nin durdurulduktan sonra tekrar başlatılma sürecini temsil
 
 `onRestart()` sonrasında her zaman `onStart()` çağrılır. Ardından Activity ön plana geldiğinde `onResume()` çalışır.
 
-Bu nedenle Activity'nin Stopped durumundan geri dönmesi genel olarak şu sırayla gerçekleşir:
+Activity'nin Stopped durumundan geri dönüş akışı:
 
-```text
-onRestart()
-    ↓
-onStart()
-    ↓
-onResume()
+```mermaid
+flowchart TD
+    A["onRestart()"] --> B["onStart()"]
+    B --> C["onResume()"]
 ```
 
 `onRestart()` yalnızca Stopped durumundan geri dönüşte çağrılır. Activity yalnızca Paused durumundaysa tekrar ön plana geldiğinde doğrudan `onResume()` çağrılır.
@@ -212,57 +210,58 @@ Activity yok edildiğinde aynı nesne yeniden kullanılmaz. Yeniden açılması 
 
 ViewModel de Activity'nin yok edilmesi ve yeniden oluşturulması gibi durumlarda kendi kapsamına göre yönetilir. Configuration change sırasında korunabilir; ancak süreç sonlandırıldığında ViewModel nesnesinin de korunacağı garanti edilmez. Süreç yeniden oluşturulduğunda verilerin geri yüklenmesi için `SavedStateHandle` veya kalıcı veri saklama yöntemleri değerlendirilmelidir.
 
-## Activity Yaşam Döngüsünün Örnek Akışı
+## Activity Yaşam Döngüsünün Örnek Akışları
 
-Bir Activity'nin normal açılış süreci:
+Aşağıdaki şemalar yaygın Activity geçişlerini gösterir. Gerçek callback sırası, Activity'nin bulunduğu duruma ve gerçekleşen olaya göre değişebilir.
 
-```text
-Constructor
-    ↓
-onCreate()
-    ↓
-onStart()
-    ↓
-onResume()
+### Activity'nin ilk açılışı
+
+```mermaid
+flowchart TD
+    A["Activity oluşturulur"] --> B["onCreate()"]
+    B --> C["onStart()"]
+    C --> D["onResume()"]
+    D --> E["Activity kullanıcı etkileşimine hazır"]
 ```
 
-Activity Paused durumuna geçtiğinde:
+### Activity'nin Paused durumuna geçmesi ve yeniden devam etmesi
 
-```text
-onPause()
-    ↓
-onResume()
+```mermaid
+flowchart TD
+    A["Activity Resumed durumunda"] --> B["Odağı kaybeder"]
+    B --> C["onPause()"]
+    C --> D["Tekrar ön plana gelir"]
+    D --> E["onResume()"]
 ```
 
-Activity tamamen görünmez hâle geldiğinde:
+### Activity'nin görünmez olması
 
-```text
-onPause()
-    ↓
-onStop()
+```mermaid
+flowchart TD
+    A["Activity Resumed durumunda"] --> B["onPause()"]
+    B --> C["Activity artık görünür değil"]
+    C --> D["onStop()"]
 ```
 
-Stopped durumundaki Activity tekrar açıldığında:
+### Stopped durumundaki Activity'nin yeniden açılması
 
-```text
-onRestart()
-    ↓
-onStart()
-    ↓
-onResume()
+```mermaid
+flowchart TD
+    A["Activity Stopped durumunda"] --> B["onRestart()"]
+    B --> C["onStart()"]
+    C --> D["onResume()"]
+    D --> E["Activity kullanıcı etkileşimine hazır"]
 ```
 
-Activity sonlandırıldığında:
+### Activity'nin sonlandırılması
 
-```text
-onPause()
-    ↓
-onStop()
-    ↓
-onDestroy()
+```mermaid
+flowchart TD
+    A["Activity Resumed durumunda"] --> B["onPause()"]
+    B --> C["onStop()"]
+    C --> D["onDestroy()"]
+    D --> E["Activity örneği yok edilir"]
 ```
-
-Bu akışlar genel senaryoları gösterir. Gerçek callback sırası, Activity'nin bulunduğu duruma ve gerçekleşen olaya göre değişebilir.
 
 ## Yaşam Döngüsü ve Performans
 
