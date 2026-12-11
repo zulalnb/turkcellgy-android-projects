@@ -24,7 +24,7 @@ object NotificationHelper {
             val channel = NotificationChannel(
                 channelId,
                 context.getString(R.string.channel_name),
-                NotificationManager.IMPORTANCE_HIGH
+                NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 description = context.getString(R.string.channel_description)
             }
@@ -32,11 +32,26 @@ object NotificationHelper {
         }
     }
 
+    fun createDetailIntent(
+        context: Context,
+        title: String?,
+        message: String?,
+        sentTime: String? = currentTimeFormatted(),
+        source: String? = NotificationActivity.SOURCE_LOCAL,
+    ): Intent = Intent(context, NotificationActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        putExtra(NotificationActivity.EXTRA_TITLE, title)
+        putExtra(NotificationActivity.EXTRA_MESSAGE, message)
+        putExtra(NotificationActivity.EXTRA_TIME, sentTime)
+        putExtra(NotificationActivity.EXTRA_SOURCE, source)
+    }
+
     fun showNotification(
         context: Context,
         title: String,
         message: String,
-        sentTime: String = currentTimeFormatted()
+        sentTime: String = currentTimeFormatted(),
+        source: String = NotificationActivity.SOURCE_LOCAL,
     ) {
         createNotificationChannel(context)
 
@@ -45,18 +60,19 @@ object NotificationHelper {
         val channelId = context.getString(R.string.default_notification_channel_id)
         val notificationId = notificationIdGenerator.getAndIncrement()
 
-        val notificationIntent = Intent(context, NotificationActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            putExtra(NotificationActivity.EXTRA_TITLE, title)
-            putExtra(NotificationActivity.EXTRA_MESSAGE, message)
-            putExtra(NotificationActivity.EXTRA_TIME, sentTime)
-        }
+        val notificationIntent = createDetailIntent(
+            context = context,
+            title = title,
+            message = message,
+            sentTime = sentTime,
+            source = source,
+        )
 
         val pendingIntent = PendingIntent.getActivity(
             context,
             notificationId,
             notificationIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
         val builder = NotificationCompat.Builder(context, channelId)
@@ -71,6 +87,8 @@ object NotificationHelper {
         notificationManager.notify(notificationId, builder.build())
     }
 
-    fun currentTimeFormatted(): String =
-        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+    fun formatTimestamp(timestampMillis: Long): String =
+        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestampMillis))
+
+    fun currentTimeFormatted(): String = formatTimestamp(System.currentTimeMillis())
 }

@@ -3,6 +3,7 @@ package com.zulalnb.notificationbasics
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -19,6 +20,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
+import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : AppCompatActivity() {
 
@@ -66,9 +68,12 @@ class MainActivity : AppCompatActivity() {
         tvNotificationStatus = findViewById(R.id.tvNotificationStatus)
 
         NotificationHelper.createNotificationChannel(this)
+        FirebaseMessaging.getInstance().setNotificationDelegationEnabled(false)
 
         if (savedInstanceState == null) {
-            ensureNotificationPermission(sendWhenGranted = false)
+            if (!forwardNotificationIntentIfPresent(intent)) {
+                ensureNotificationPermission(sendWhenGranted = false)
+            }
         }
 
         val btnCreateNotification = findViewById<MaterialButton>(R.id.btnCreateNotification)
@@ -77,11 +82,63 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        forwardNotificationIntentIfPresent(intent)
+    }
+
+    private fun forwardNotificationIntentIfPresent(targetIntent: Intent?): Boolean {
+        val extras = targetIntent?.extras ?: return false
+
+        val hasFcmMetadata = extras.containsKey("google.message_id") ||
+            extras.containsKey("google.sent_time") ||
+            extras.containsKey("from")
+        val title = extras.getString(NotificationActivity.EXTRA_TITLE)?.takeIf { it.isNotBlank() }
+            ?: extras.getString("title")?.takeIf { it.isNotBlank() }
+        val message = extras.getString(NotificationActivity.EXTRA_MESSAGE)?.takeIf { it.isNotBlank() }
+            ?: extras.getString("body")?.takeIf { it.isNotBlank() }
+            ?: extras.getString("message")?.takeIf { it.isNotBlank() }
+
+        if (!hasFcmMetadata && title == null && message == null) {
+            return false
+        }
+
+        val sentTime = extras.getString(NotificationActivity.EXTRA_TIME)?.takeIf { it.isNotBlank() }
+            ?: extras.getLong("google.sent_time", 0L).takeIf { it > 0L }
+                ?.let(NotificationHelper::formatTimestamp)
+            ?: NotificationHelper.currentTimeFormatted()
+        val source = extras.getString(NotificationActivity.EXTRA_SOURCE)
+            ?: if (hasFcmMetadata) NotificationActivity.SOURCE_FCM else NotificationActivity.SOURCE_LOCAL
+
+        val detailIntent = NotificationHelper.createDetailIntent(
+            context = this,
+            title = title ?: getString(R.string.app_name),
+            message = message,
+            sentTime = sentTime,
+            source = source,
+        )
+
+        targetIntent.removeExtra(NotificationActivity.EXTRA_TITLE)
+        targetIntent.removeExtra(NotificationActivity.EXTRA_MESSAGE)
+        targetIntent.removeExtra(NotificationActivity.EXTRA_TIME)
+        targetIntent.removeExtra(NotificationActivity.EXTRA_SOURCE)
+        targetIntent.removeExtra("google.message_id")
+        targetIntent.removeExtra("google.sent_time")
+        targetIntent.removeExtra("from")
+        targetIntent.removeExtra("title")
+        targetIntent.removeExtra("body")
+        targetIntent.removeExtra("message")
+
+        startActivity(detailIntent)
+        return true
+    }
+
     private fun ensureNotificationPermission(sendWhenGranted: Boolean) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val isPermissionGranted = ContextCompat.checkSelfPermission(
                 this,
-                Manifest.permission.POST_NOTIFICATIONS
+                Manifest.permission.POST_NOTIFICATIONS,
             ) == PackageManager.PERMISSION_GRANTED
 
             if (isPermissionGranted) {
@@ -151,7 +208,7 @@ class MainActivity : AppCompatActivity() {
             }
         } else {
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                data = android.net.Uri.fromParts("package", packageName, null)
+                data = Uri.fromParts("package", packageName, null)
             }
         }
         startActivity(intent)
@@ -171,6 +228,7 @@ class MainActivity : AppCompatActivity() {
             title = title,
             message = message,
             sentTime = sentTime,
+            source = NotificationActivity.SOURCE_LOCAL,
         )
         tvNotificationStatus.text = getString(R.string.status_sent, sentTime)
     }

@@ -30,6 +30,8 @@
     <!-- Bildirim Detay Ekranı -->
     <string name="detail_toolbar_title">Bildirim Detayı</string>
     <string name="detail_badge_label">Gelen Bildirim</string>
+    <string name="detail_badge_local">Uygulama Bildirimi</string>
+    <string name="detail_badge_fcm">Firebase Bildirimi</string>
     <string name="detail_sent_time">Gönderim: %1$s</string>
     <string name="detail_empty_title">Bildirim Bulunamadı</string>
     <string name="detail_empty_message">Bu ekran doğrudan açıldı veya bildirime ait mesaj içeriği iletilmedi.</string>
