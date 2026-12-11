@@ -444,3 +444,9 @@ Ayrıca `TakePicture()` ile harici kamera uygulaması açıldığında, yalnızc
 - FileProvider
 - ExifInterface
 - XML Layouts
+
+## Kaynaklar
+
+- [Android Photo Picker](https://developer.android.com/training/data-storage/shared/photo-picker) — Kullanıcının fotoğraf ve videoları uygulamayla paylaşması
+- [Kamera uygulamasını Intent ile kullanma](https://developer.android.com/media/camera/camera-intents) — Temel fotoğraf ve video çekimi
+- [Paylaşılan depolamadaki medya dosyalarına erişim](https://developer.android.com/training/data-storage/shared/media) — `MediaStore` ve medya dosyaları

@@ -134,3 +134,9 @@ Kullanıcı Hayır seçeneğine bastığında diyalog kapanır ve Activity açı
 - `finish()` metoduyla Activity'yi sonlandırma.
 - `OnBackPressedDispatcher` ile geri tuşu davranışını yönetme.
 - Kullanıcıdan uygulamadan çıkış onayı alma.
+
+## Kaynaklar
+
+- [Android’de diyalog oluşturma](https://developer.android.com/develop/ui/views/components/dialogs)
+- [`OnBackPressedDispatcher` API referansı](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher)
+- [`OnBackPressedCallback` API referansı](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback)

@@ -172,3 +172,10 @@ Her Activity içerisinde ilgili layout `setContentView()` ile yüklenir. Böylec
 - View özelliklerini Kotlin üzerinden değiştirme.
 - `strings.xml` kaynaklarına `getString()` ile erişme.
 - Farklı Activity'lerde farklı XML Layout dosyaları kullanma.
+
+## Kaynaklar
+
+- [Android Views ile arayüz oluşturma](https://developer.android.com/develop/ui/views)
+- [XML Layout tanımlama, `setContentView()` ve `findViewById()`](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+- [`View.findViewById()` API referansı](https://developer.android.com/reference/android/view/View#findViewById(int))
+- [String kaynakları ve `getString()` kullanımı](https://developer.android.com/guide/topics/resources/string-resource)

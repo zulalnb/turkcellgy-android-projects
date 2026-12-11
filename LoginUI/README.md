@@ -131,3 +131,12 @@ Ana arayüz ConstraintLayout içerisinde düzenlenmiştir.
 - EditText ve inputType özelliklerini kullanma.
 - layout_weight ile alan paylaşımını yönetme.
 - Android Edge-to-Edge yaklaşımını ve WindowInsets kullanımını öğrenme.
+
+## Kaynaklar
+
+- [Android Views ile kullanıcı arayüzü oluşturma](https://developer.android.com/develop/ui/views)
+- [XML ile arayüz düzeni tanımlama](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+- [ConstraintLayout ile duyarlı arayüz oluşturma](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+- [LinearLayout oluşturma ve kullanma](https://developer.android.com/develop/ui/views/layout/linear)
+- [Metin alanları için giriş türü belirleme (`inputType`)](https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style)
+- [Edge-to-Edge arayüz ve Window Insets kullanımı](https://developer.android.com/develop/ui/views/layout/edge-to-edge)

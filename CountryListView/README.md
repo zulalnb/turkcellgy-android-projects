@@ -399,3 +399,15 @@ Son olarak Adapter, ListView'ın `adapter` özelliğine atanır ve ülkeler gör
 - ArrayList ile nesne listeleri oluşturma.
 - String Array ve TypedArray kaynaklarını kullanma.
 - Drawable kaynaklarının resource ID değerlerine erişme.
+
+## Kaynaklar
+
+- [`ListView` API referansı](https://developer.android.com/reference/android/widget/ListView) — Dikey kaydırılabilir liste oluşturma
+- [`ArrayAdapter` API referansı](https://developer.android.com/reference/android/widget/ArrayAdapter) — Verileri liste öğelerine bağlama
+- [`AdapterView.OnItemClickListener` API referansı](https://developer.android.com/reference/android/widget/AdapterView.OnItemClickListener) — Liste öğesi seçimini yakalama
+
+## Kaynaklar
+
+- [Android’de dinamik listeler oluşturma](https://developer.android.com/develop/ui/views/layout/recyclerview) — `RecyclerView`, `Adapter` ve `ViewHolder` kullanımı
+- [`RecyclerView` API referansı](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
+- [`LinearLayoutManager` API referansı](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager)

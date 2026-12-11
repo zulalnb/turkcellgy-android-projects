@@ -231,3 +231,11 @@ LayoutInflater, XML formatında tanımlanan layout dosyalarını çalışma zama
 - Custom Tab tasarımı hazırlama.
 - LayoutInflater ile XML layout dosyasını View nesnesine dönüştürme.
 - Sekmelere özel ikon ve metin atama.
+
+## Kaynaklar
+
+- [`TabLayout` API referansı](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout)
+- [`TabLayoutMediator` API referansı](https://developer.android.com/reference/com/google/android/material/tabs/TabLayoutMediator)
+- [`ViewPager2` API referansı](https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2)
+- [`FragmentStateAdapter` API referansı](https://developer.android.com/reference/androidx/viewpager2/adapter/FragmentStateAdapter)
+- [`LayoutInflater` API referansı](https://developer.android.com/reference/android/view/LayoutInflater)

@@ -168,3 +168,10 @@ Snackbar kullanımı için `com.google.android.material.snackbar.Snackbar` sın�
 - `Snackbar.make()` ile bildirim oluşturma.
 - Snackbar üzerinden aksiyon butonu ekleme.
 - Toast ve Snackbar arasındaki farkları anlama.
+
+## Kaynaklar
+
+- [Android Toast bildirimleri](https://developer.android.com/guide/topics/ui/notifiers/toasts)
+- [`Toast` API referansı](https://developer.android.com/reference/android/widget/Toast)
+- [Material Components `Snackbar` API referansı](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar)
+- [Material Design Snackbar bileşeni](https://m3.material.io/components/snackbar/overview)

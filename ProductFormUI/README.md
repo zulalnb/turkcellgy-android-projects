@@ -228,3 +228,10 @@ Bu kullanım, sistem çubukları ve sanal klavye tarafından kaplanan alanların
 - Kaydırma alanlarının yüksekliğini kontrol etme.
 - Uzun formlarda iç içe kaydırma yapısını uygulama.
 - Klavye ve sistem inset alanlarını yönetme.
+
+## Kaynaklar
+
+- [`NestedScrollView` API referansı](https://developer.android.com/reference/androidx/core/widget/NestedScrollView)
+- [`ScrollView` API referansı](https://developer.android.com/reference/android/widget/ScrollView)
+- [Metin alanlarında `inputType` belirleme](https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style)
+- [Ekran klavyesini yönetme ve `WindowInsetsCompat` kullanımı](https://developer.android.com/develop/ui/views/layout/sw-keyboard)

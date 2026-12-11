@@ -192,3 +192,15 @@ Bu metotların tamamı her senaryoda aynı şekilde çalışmak zorunda değildi
 - Bir Activity içerisinde birden fazla Fragment container kullanma.
 - View görünürlüğünü `VISIBLE` ve `INVISIBLE` ile yönetme.
 - Floating görünüm mantığını Fragment kullanarak uygulama.
+
+## İlgili Doküman
+
+Fragment kavramı, yaşam döngüsü ve yönetimi hakkında ayrıntılı bilgi için:
+
+[Fragments](../.documents/fragments.md)
+
+## Kaynaklar
+
+- [Fragment’lara genel bakış ve FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)
+- [Fragment yaşam döngüsü](https://developer.android.com/guide/fragments/lifecycle)
+- [Fragment transaction işlemleri](https://developer.android.com/guide/fragments/transactions)

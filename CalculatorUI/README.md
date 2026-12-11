@@ -156,3 +156,10 @@ Böylece aynı sütundaki butonların yükseklikleri birbirleriyle eşit olacak 
 - Match Constraints (`0dp`) kullanımı
 - LinearLayout ve layout_weight kullanımı
 - ConstraintLayout ile farklı ekran boyutlarına uyum sağlayan arayüzler oluşturma
+
+## Kaynaklar
+
+- [ConstraintLayout ile duyarlı arayüz oluşturma](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+- [ConstraintLayout API referansı](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
+- [LinearLayout oluşturma ve `layout_weight` kullanımı](https://developer.android.com/develop/ui/views/layout/linear)
+- [Android Views ile kullanıcı arayüzü oluşturma](https://developer.android.com/develop/ui/views)

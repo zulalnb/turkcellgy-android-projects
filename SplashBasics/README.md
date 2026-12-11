@@ -368,3 +368,9 @@ Bu nedenle yeni Android uygulamalarında AndroidX SplashScreen API tercih edilme
 - `setKeepOnScreenCondition()` ile Splash Screen'in görünürlük sürecini yönetme.
 - Handler ve Looper kullanarak gecikmeli işlem gerçekleştirme.
 - Uygulama açılışında gerekli işlemlerin tamamlanmasını bekleme.
+
+## Kaynaklar
+
+- [Android Splash Screen rehberi](https://developer.android.com/develop/ui/views/launch/splash-screen)
+- [Android 12 ve üzeri için Splash Screen geçiş rehberi](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate)
+- [Uygulama açılış süresi ve performansı](https://developer.android.com/topic/performance/issues/launch-time)

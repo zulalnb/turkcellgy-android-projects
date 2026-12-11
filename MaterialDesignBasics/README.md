@@ -376,3 +376,9 @@ Bu projede sol, üst ve sağ inset değerleri padding olarak uygulanırken alt p
 - BottomNavigationView menü öğelerinin seçim olaylarını dinleme.
 - `ContextCompat.getColor()` ile renk kaynaklarına erişme.
 - Edge-to-edge ekran düzenini ve WindowInsets yönetimini uygulama.
+
+## Kaynaklar
+
+- [Android’de Material Design](https://developer.android.com/develop/ui/views/theming/look-and-feel)
+- [Android’de stiller ve temalar](https://developer.android.com/develop/ui/views/theming/themes)
+- [Material Design bileşenleri ve tasarım sistemi](https://developer.android.com/design/ui/mobile/guides/components/material-overview)

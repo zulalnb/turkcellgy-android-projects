@@ -147,3 +147,10 @@ Bunun yerine uzun süren işlemler arka plan thread'lerinde yürütülmeli, sonu
 - `postDelayed()` ile gecikmeli işlem çalıştırma.
 - Main Thread üzerinde işlem yürütme mantığını anlama.
 - UI Thread ile arka plan işlemleri arasındaki farkı kavrama.
+
+## Kaynaklar
+
+- [Android `Handler` API referansı](https://developer.android.com/reference/android/os/Handler)
+- [Android `Looper` API referansı](https://developer.android.com/reference/android/os/Looper)
+- [Android süreçleri ve iş parçacıkları](https://developer.android.com/guide/components/processes-and-threads)
+- [Android’de iş parçacıklarıyla performans](https://developer.android.com/topic/performance/threads)

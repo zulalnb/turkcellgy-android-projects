@@ -190,3 +190,11 @@ Her EditText bileşeninde `hint` ile kullanıcıya giriş alanının amacı gös
 - `fillViewport` özelliğinin görevini anlama.
 - EditText ve farklı inputType seçeneklerini kullanma.
 - Sanal klavye ve sistem inset alanlarını yönetme.
+
+## Kaynaklar
+
+- [`ScrollView` API referansı](https://developer.android.com/reference/android/widget/ScrollView)
+- [`LinearLayout` oluşturma ve kullanma](https://developer.android.com/develop/ui/views/layout/linear)
+- [Metin alanları için `inputType` belirleme](https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style)
+- [Ekran klavyesini yönetme ve `WindowInsetsCompat` kullanımı](https://developer.android.com/develop/ui/views/layout/sw-keyboard)
+- [Edge-to-Edge arayüzlerde sistem çubukları ve inset’leri yönetme](https://developer.android.com/develop/ui/views/layout/edge-to-edge)

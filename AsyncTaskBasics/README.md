@@ -336,3 +336,9 @@ Bu örnek, coroutine kullanımı için temel bir gösterimdir. Gerçek projelerd
 - AndroidX Core
 - ConstraintLayout
 - XML Layouts
+
+## Kaynaklar
+
+- [Android `AsyncTask` API referansı](https://developer.android.com/reference/android/os/AsyncTask) — API 30’da kullanımdan kaldırılma durumu ve önerilen alternatifler
+- [Android’de asenkron arka plan işlemleri](https://developer.android.com/develop/background-work/background-tasks/asynchronous)
+- [Android’de süreçler ve iş parçacıkları](https://developer.android.com/guide/components/processes-and-threads)

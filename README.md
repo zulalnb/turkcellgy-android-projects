@@ -291,6 +291,10 @@ Uygulama projelerinin yanı sıra Android platformunun çalışma yapısını ve
       <td><a href="NotificationBasics/">Notification Basics</a></td>
       <td>Bildirim Oluşturma<br>Push Notification</td>
     </tr>
+    <tr>
+      <td><a href="AlarmBasics/">Alarm Basics</a></td>
+      <td>Alarm Manager Lab</td>
+    </tr>
   </tbody>
 </table>
 
@@ -307,6 +311,11 @@ Uygulama projelerinin yanı sıra Android platformunun çalışma yapısını ve
 - Broadcast Receiver ile sistem ve uygulama yayınlarını dinleme
 - Broadcast yayınlama
 - Yerel bildirim oluşturma ve push notification kavramları
+- AlarmManager ile zamana bağlı alarm planlama ve iptal etme
+- RTC ve geçen zaman temelli alarm türlerini, wakeup davranışlarıyla birlikte kullanma
+- PendingIntent ve BroadcastReceiver ile alarm tetiklenmesini karşılama
+- Alarm durumunu Shared Preferences ile saklama
+- Kesin ve kesin olmayan alarmların farklarını ve güncel Android kısıtlamalarını anlama
 
 **Genel konular:** Veri saklama, dosya işlemleri, Gradle, ağ iletişimi, Firebase, konum servisleri ve Android’in arka plan bileşenleri.
 

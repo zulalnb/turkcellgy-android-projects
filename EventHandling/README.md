@@ -308,3 +308,11 @@ WebView üzerinden internet erişimi sağlanabilmesi için AndroidManifest.xml i
 - ImageView içerisinde görsel görüntüleme.
 - WebView ile uygulama içinde web sayfası yükleme.
 - Listener ve Boolean durum değerleriyle kullanıcı etkileşimlerini yönetme.
+
+## Kaynaklar
+
+- [`View.OnClickListener` ile tıklama olaylarını dinleme](https://developer.android.com/reference/android/view/View.OnClickListener)
+- [`MotionEvent` API referansı](https://developer.android.com/reference/android/view/MotionEvent)
+- [`CompoundButton` ve seçim durumu değişiklikleri](https://developer.android.com/reference/android/widget/CompoundButton)
+- [`ImageView` API referansı](https://developer.android.com/reference/android/widget/ImageView)
+- [Android uygulamasında WebView kullanımı](https://developer.android.com/develop/ui/views/layout/webapps/webview)

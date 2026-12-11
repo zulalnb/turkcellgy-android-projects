@@ -170,3 +170,8 @@ Projede `position` üzerinden seçilen öğeye erişilir ve sonuç `TextView` ü
 - Spinner ile açılır seçim listesi oluşturma.
 - Dropdown görünümünü özelleştirme.
 - OnItemSelectedListener ile seçim olaylarını yönetme.
+
+## Kaynaklar
+
+- [Android’de Spinner kullanımı](https://developer.android.com/develop/ui/views/components/spinner) — Seçenekleri listeleme ve seçim olaylarını yönetme
+- [`Spinner` API referansı](https://developer.android.com/reference/android/widget/Spinner)

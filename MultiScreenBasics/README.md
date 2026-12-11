@@ -202,3 +202,10 @@ Kullanıcı ikinci ekrandan geri tuşuyla ayrılırsa sonuç `RESULT_CANCELED` o
 - Activity Result API kullanarak sonuç alma.
 - `registerForActivityResult()` ve `ActivityResultContracts.StartActivityForResult()` yapılarını kullanma.
 - `RESULT_OK` ve `RESULT_CANCELED` sonuç kodlarını yönetme.
+
+## Kaynaklar
+
+- [Intent ve Intent Filter’lar](https://developer.android.com/guide/components/intents-filters)
+- [Activity’den sonuç alma: Activity Result API](https://developer.android.com/training/basics/intents/result)
+- [`Activity` API referansı: `setResult()` ve `finish()`](https://developer.android.com/reference/android/app/Activity)
+- [`ActivityResultContracts.StartActivityForResult` API referansı](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.StartActivityForResult)

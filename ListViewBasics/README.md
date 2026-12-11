@@ -192,3 +192,8 @@ Projede iki farklı kullanım örneği bulunmaktadır:
 - Liste elemanlarına kısa dokunma ve uzun basma olaylarını yönetme.
 - `getItemAtPosition()` ile seçilen öğeye erişme.
 - AlertDialog ile kullanıcıya bilgi ve seçenek sunma.
+
+## Kaynaklar
+
+- [Android’de `ListView` kullanımı](https://developer.android.com/reference/android/widget/ListView) — Kaydırılabilir liste oluşturma ve Adapter ile veri bağlama
+- [`ArrayAdapter` API referansı](https://developer.android.com/reference/android/widget/ArrayAdapter)

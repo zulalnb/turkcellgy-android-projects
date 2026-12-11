@@ -60,3 +60,9 @@ override fun onPause() {
 Activity yaşam döngüsü metotlarının görevleri ve çalışma süreçleri hakkında daha ayrıntılı bilgi için:
 
 [Activity Yapısı ve Yaşam Döngüsü](../.documents/activity-lifeycycle.md)
+
+## Kaynaklar
+
+- [Android Activity yaşam döngüsü](https://developer.android.com/guide/components/activities/activity-lifecycle)
+- [Activity’ler hakkında genel bilgi](https://developer.android.com/guide/components/activities/intro-activities)
+- [Android Studio ile uygulamada hata ayıklama](https://developer.android.com/studio/debug)

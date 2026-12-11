@@ -171,3 +171,10 @@ Buton üzerinde kullanılan `app:backgroundTint="@null"` tanımlaması ise varsa
 - Drawable kaynaklarını XML Layout içerisindeki bileşenlere uygulama.
 - Arayüz bileşenlerinin arka plan, kenarlık ve köşe özelliklerini özelleştirme.
 - Drawable kaynaklarını merkezi ve yeniden kullanılabilir şekilde yönetme.
+
+## Kaynaklar
+
+- [Android Drawable kaynakları](https://developer.android.com/guide/topics/resources/drawable-resource)
+- [XML Shape Drawable: solid, corners, stroke ve gradient](https://developer.android.com/guide/topics/resources/drawable-resource#Shape)
+- [Android uygulama kaynaklarına genel bakış](https://developer.android.com/guide/topics/resources/providing-resources)
+- [GradientDrawable API referansı](https://developer.android.com/reference/android/graphics/drawable/GradientDrawable)

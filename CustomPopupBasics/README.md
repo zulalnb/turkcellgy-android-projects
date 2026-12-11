@@ -274,3 +274,10 @@ Bu projede özel XML tasarımı ve tam ekran yarı saydam arka plan gerektiği i
 - Material Components
 - ConstraintLayout
 - XML Layouts
+
+## Kaynaklar
+
+- [`PopupWindow` API referansı](https://developer.android.com/reference/android/widget/PopupWindow)
+- [`LayoutInflater` API referansı](https://developer.android.com/reference/android/view/LayoutInflater)
+- [`Gravity` API referansı](https://developer.android.com/reference/android/view/Gravity)
+- [Android’de diyalog oluşturma ve `AlertDialog` kullanımı](https://developer.android.com/develop/ui/views/components/dialogs)

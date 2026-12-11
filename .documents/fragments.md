@@ -6,7 +6,7 @@ Fragment'lar, bir Activity içerisinde kullanıcı arayüzünü daha küçük ve
 
 Bir Activity içerisinde birden fazla Fragment kullanılabilir. Bu sayede tek bir ekran içerisinde farklı işlevlere sahip bölümler oluşturabiliriz.
 
-Fragment'lar kendi başlarına bağımsız bir Android uygulama bileşeni değildir. Yaşamlarını sürdürebilmeleri için bir Activity veya başka bir Fragment gibi bir host yapıya ihtiyaç duyarlar.
+Fragment'lar bağımsız bir Android uygulama bileşeni değildir. Yaşamlarını sürdürebilmeleri için bir Activity veya başka bir Fragment gibi bir host yapıya ihtiyaç duyarlar.
 
 Fragment'lar, bağlı oldukları Activity içerisinde **FragmentManager** tarafından yönetilir. FragmentManager; Fragment'ların eklenmesi, kaldırılması, değiştirilmesi ve yaşam döngülerinin yönetilmesinden sorumludur.
 
@@ -14,13 +14,13 @@ Fragment'lar, bağlı oldukları Activity içerisinde **FragmentManager** taraf�
 
 Her Fragment'ın kendine ait bir yaşam döngüsü bulunur. Ancak bu yaşam döngüsü bağlı olduğu Activity'nin yaşam döngüsünden bağımsız değildir.
 
-**Güncel yaklaşım:** Jetpack Compose ile kullanıcı arayüzleri Fragment kullanmadan da oluşturulabilir. Ancak Fragment'lar mevcut View tabanlı uygulamalarda ve Activity içerisinde modüler ekranlar oluştururken hâlâ kullanılmaktadır.
+**Güncel yaklaşım:** Jetpack Compose ile kullanıcı arayüzleri Fragment kullanmadan da oluşturulabilir. Fragment'lar ise mevcut View tabanlı uygulamalarda ve Activity içerisinde modüler ekranlar oluştururken kullanılmaya devam eder.
 
 ## Çoklu Fragment Kullanımı
 
 Bir Activity içerisinde birden fazla Fragment aynı anda kullanılabilir. Böylece tek bir ekran üzerinde farklı işlevlere sahip bölümleri birlikte gösterebiliriz.
 
-Fragment'lar kendi arayüzlerini ve ilgili işlemlerini yönetirler. Birbirlerinin iç işleyişinden bağımsız olabilirler; ancak gerektiğinde Activity, ortak ViewModel veya Fragment Result API gibi mekanizmalar aracılığıyla iletişim kurabilirler.
+Fragment'lar kendi arayüzlerini ve ilgili işlemlerini yönetirler. Birbirlerinin iç işleyişinden bağımsız olabilirler; ancak gerektiğinde Activity, ortak bir ViewModel veya Fragment Result API gibi mekanizmalar aracılığıyla iletişim kurabilirler.
 
 ### 1. Liste ve Detay Yapısı
 
@@ -138,7 +138,7 @@ override fun onCreateView(
 
 `onCreateView()` tarafından oluşturulan View hazır olduğunda çağrılır.
 
-View bileşenlerinin hazırlanması, adapter'ların tanımlanması ve LiveData veya Flow gibi veri kaynaklarının gözlemlenmesi için uygun bir noktadır.
+View bileşenlerinin hazırlanması ve adapter'ların tanımlanması gibi View'a bağlı işlemler için uygun bir noktadır. LiveData veya Flow gibi veri kaynaklarını gözlemlerken Fragment'ın View yaşam döngüsüne uygun yaşam döngüsü sahibi kullanılmalıdır.
 
 ```kotlin
 override fun onViewCreated(
@@ -147,17 +147,15 @@ override fun onViewCreated(
 ) {
     super.onViewCreated(view, savedInstanceState)
 
-    // Initialize views and observe data
+    // Görünümleri hazırla ve veriyi gözlemle
 }
 ```
 
-**Güncel Android notu:** Fragment'ın View yaşam döngüsü, Fragment'ın kendi yaşam döngüsünden ayrıdır. Bu nedenle View ile ilişkili veri gözlemlerinde `viewLifecycleOwner` kullanılmalıdır.
-
-Örneğin:
+**Güncel Android notu:** Fragment'ın View yaşam döngüsü, Fragment'ın kendi yaşam döngüsünden ayrıdır. Bu nedenle View ile ilişkili LiveData gözlemlerinde `viewLifecycleOwner` kullanılmalıdır.
 
 ```kotlin
 viewModel.data.observe(viewLifecycleOwner) { data ->
-    // Update UI
+    // Arayüzü güncelle
 }
 ```
 
@@ -165,16 +163,14 @@ Böylece Fragment'ın View hiyerarşisi yok edildiğinde ilgili gözlem de uygun
 
 #### 5. onActivityCreated() — Eski API
 
-2021 eğitimindeki yaşam döngüsü diyagramında `onActivityCreated()` metodu da bulunmaktadır.
+Eski Fragment yaşam döngüsü diyagramlarında `onActivityCreated()` metoduna rastlanabilir. Bu metot geçmişte Activity'nin `onCreate()` işlemi tamamlandıktan ve Fragment'ın View hiyerarşisi oluşturulduktan sonra yapılan başlangıç işlemlerinde kullanılıyordu.
 
-Bu metot geçmişte Activity'nin `onCreate()` işlemi tamamlandıktan sonra Fragment'ın Activity ile ilişkili başlangıç işlemlerinde kullanılıyordu.
+AndroidX Fragment 1.3.0 ile deprecated olarak işaretlenmiştir. Güncel geliştirmelerde tek bir karşılık metot kullanılmaz; yapılacak işe göre sorumluluklar ayrılır:
 
-Ancak AndroidX Fragment 1.3.0 ile deprecated olarak işaretlenmiştir. Güncel geliştirmelerde bu metodun yerine:
+- Fragment'ın temel, View'dan bağımsız başlangıç işlemleri için `onCreate()`.
+- `onCreateView()` ile oluşturulan View üzerinde işlem yapmak için `onViewCreated()`.
 
-- Fragment'ın temel başlangıç işlemleri için `onCreate()`.
-- View oluşturulduktan sonraki işlemler için `onViewCreated()`.
-
-kullanılmalıdır.
+Bu nedenle yaşam döngüsünün güncel akışını gösteren diyagramda `onActivityCreated()` yerine `onViewCreated()` kullanılmıştır. Eski API bilgisi, eski kaynaklardaki diyagramları ve kodları anlayabilmek için burada açıklanmıştır.
 
 #### 6. onStart()
 
@@ -224,35 +220,29 @@ Bu aşamada Fragment artık host yapıya bağlı değildir.
 
 Fragment'lar bağlı oldukları Activity'nin yaşam döngüsünden etkilenir. Ancak Activity'nin yaşam döngüsü Fragment'ın yaşam döngüsüne doğrudan bağlı değildir.
 
-Eğitimdeki diyagramda gösterilen genel başlangıç sırası şöyledir:
+Aşağıdaki şema, Activity açılırken ve içindeki Fragment oluşturulurken görülen genel başlangıç akışını gösterir. Fragment'ın eklenme ve görünürlük durumuna göre yaşam döngüsü geçişleri değişebilir.
 
-```text
-Activity.onCreate()
-    ↓
-Fragment.onAttach()
-    ↓
-Fragment.onCreate()
-    ↓
-Fragment.onCreateView()
-    ↓
-Fragment.onActivityCreated()  [Eski API]
-    ↓
-Activity.onStart()
-    ↓
-Fragment.onStart()
-    ↓
-Activity.onResume()
-    ↓
-Fragment.onResume()
+```mermaid
+flowchart TD
+    A["Activity.onCreate()"] --> B["Fragment.onAttach()"]
+    B --> C["Fragment.onCreate()"]
+    C --> D["Fragment.onCreateView()"]
+    D --> E["Fragment.onViewCreated()"]
+    E --> F["Activity.onStart()"]
+    F --> G["Fragment.onStart()"]
+    G --> H["Activity.onResume()"]
+    H --> I["Fragment.onResume()"]
+
+    classDef activity fill:#DCEBFF,stroke:#3973B9,color:#183153,stroke-width:2px
+    classDef fragment fill:#E3F4E8,stroke:#4A9361,color:#1E4629,stroke-width:2px
+
+    class A,F,H activity
+    class B,C,D,E,G,I fragment
 ```
 
-Bu sıralama, eğitimdeki eski yaşam döngüsü diyagramını anlamak için korunmuştur. Güncel AndroidX Fragment geliştirmelerinde `onActivityCreated()` adımı bulunmaz; onun yerine `onViewCreated()` kullanılır.
+`onActivityCreated()` güncel akışta yer almaz. View'a bağlı işlemler `onViewCreated()` içinde, View'dan bağımsız Fragment başlangıç işlemleri ise `onCreate()` içinde yapılır.
 
-Activity duraklatıldığında ve durdurulduğunda Fragment da uygun yaşam döngüsü aşamalarına geçer.
-
-Fragment kaldırıldığında veya ilgili View hiyerarşisi yok edildiğinde ise View ve Fragment yaşam döngülerinin sonlandırma adımları gerçekleşir.
-
-**Önemli:** Gerçek callback sırası Fragment'ın eklenme, kaldırılma, gizlenme ve geri yığınında tutulma durumuna göre değişebilir.
+Activity duraklatıldığında ve durdurulduğunda Fragment da uygun yaşam döngüsü aşamalarına geçer. Fragment kaldırıldığında veya ilgili View hiyerarşisi yok edildiğinde View ve Fragment yaşam döngülerinin sonlandırma adımları gerçekleşir.
 
 ## Özet
 
@@ -275,7 +265,7 @@ Fragment'ların yaşam döngüsünü anlamak, özellikle ekran geçişlerinde, v
 - [Fragments | Android Developers](https://developer.android.com/guide/fragments)
 - [Fragment Lifecycle | Android Developers](https://developer.android.com/guide/fragments/lifecycle)
 - [Fragment API Reference](https://developer.android.com/reference/androidx/fragment/app/Fragment)
-- [FragmentManager | Android Developers](https://developer.android.com/reference/androidx/fragment/app/FragmentManager)
+- [FragmentManager | Android Developers](https://developer.android.com/guide/fragments/fragmentmanager)
 - [Navigation Component | Android Developers](https://developer.android.com/guide/navigation)
 - [TabLayout | Android Developers](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout)
 - [BottomNavigationView | Android Developers](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
