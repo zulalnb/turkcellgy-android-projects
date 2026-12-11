@@ -18,6 +18,8 @@ Kullanıcı tercihleri gibi basit veriler için kullanılabilir. Örneğin tema 
 
 `SharedPreferences` verileri uygulamaya özel bir alanda tutulur. `MODE_PRIVATE` kullanıldığında bu alana yalnızca ilgili uygulama erişebilir. Bu yöntem büyük veri kümeleri veya hassas bilgileri saklamak için uygun değildir.
 
+> **Güncel not:** `SharedPreferences` kullanımdan kaldırılmış (`deprecated`) değildir ve mevcut uygulamalarda kullanılabilir. Ancak Android, yeni veri saklama ihtiyaçları için Jetpack DataStore’u değerlendirmeyi önerir. Bu proje, `SharedPreferences` kullanımını öğretmek amacıyla hazırlanmıştır. Yeni projelerde tercihler için [Preferences DataStore](https://developer.android.com/topic/libraries/architecture/datastore) kullanılabilir.
+
 ### SharedPreferences ile Veri Kaydetme
 
 Bu projede `getSharedPreferences()` metodu ile uygulamaya ait bir tercih alanı alınır. Tema tercihi `theme` anahtarıyla kaydedilir.
@@ -94,3 +96,9 @@ Kullanıcı tema butonlarından birine dokunduğunda seçim önce kaydedilir, ar
 - `MODE_PRIVATE` kullanarak uygulamaya özel tercih alanı oluşturma.
 - Varsayılan değer belirleme.
 - Kaydedilmiş kullanıcı tercihine göre arayüzü güncelleme.
+
+## Kaynaklar
+
+- [`SharedPreferences` API referansı | Android Developers](https://developer.android.com/reference/android/content/SharedPreferences)
+- [`SharedPreferences.Editor` API referansı | Android Developers](https://developer.android.com/reference/android/content/SharedPreferences.Editor)
+- [DataStore ile veri saklama | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore)

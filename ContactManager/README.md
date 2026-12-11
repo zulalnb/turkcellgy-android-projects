@@ -182,3 +182,13 @@ Bir kişi düzenlenirken o kişinin kendi `id` değeri kontrol dışında tutulu
 - E-posta benzersizliğini ve form verilerini doğrulama.
 - `LIMIT` ve `OFFSET` ile veritabanı sorgularını sayfalama.
 - SQLite kayıtlarını RecyclerView üzerinde listeleme.
+
+## Kaynaklar
+
+- [Android’de SQLite ile veri saklama](https://developer.android.com/training/data-storage/sqlite)
+- [`SQLiteOpenHelper` API referansı](https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper)
+- [`SQLiteDatabase` API referansı](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase)
+- [`ContentValues` API referansı](https://developer.android.com/reference/android/content/ContentValues)
+- [`Cursor` API referansı](https://developer.android.com/reference/android/database/Cursor)
+- [RecyclerView ile dinamik listeler oluşturma](https://developer.android.com/develop/ui/views/layout/recyclerview)
+- [Room ile yerel veritabanında veri saklama](https://developer.android.com/training/data-storage/room)

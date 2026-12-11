@@ -140,3 +140,12 @@ Uygulama her açıldığında ekleme işlemi çalıştığı için aynı örnek 
 - SQL sorgusu ve `Cursor` kullanarak verileri okuma.
 - DAO sınıfıyla veritabanı işlemlerini bir araya getirme.
 - CRUD işlemlerinin (Create, Read, Update, Delete) temel kullanımını öğrenme.
+
+## Kaynaklar
+
+- [Android’de SQLite ile veri saklama](https://developer.android.com/training/data-storage/sqlite)
+- [`SQLiteOpenHelper` API referansı](https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper)
+- [`SQLiteDatabase` API referansı](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase)
+- [`ContentValues` API referansı](https://developer.android.com/reference/android/content/ContentValues)
+- [`Cursor` API referansı](https://developer.android.com/reference/android/database/Cursor)
+- [Room ile yerel veritabanında veri saklama](https://developer.android.com/training/data-storage/room)
